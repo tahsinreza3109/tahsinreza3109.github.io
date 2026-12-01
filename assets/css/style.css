@@ -244,7 +244,8 @@ main, .site-footer{ position:relative; z-index:1; }
 .branch::after{ content:""; flex:1; height:1px; background:var(--line); }
 
 .paper-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:stretch; }
-.paper-grid.more-papers{ margin-top:16px; }
+.paper-stack{ display:grid; gap:16px; }
+.paper-stack.more-papers{ margin-top:16px; }
 .card{
   --d:var(--grey); display:flex; flex-direction:column; gap:10px; padding:20px 22px 16px;
   border-radius:14px; background:var(--surface); box-shadow:var(--shadow); border-top:3px solid var(--d);
@@ -267,7 +268,7 @@ main, .site-footer{ position:relative; z-index:1; }
 .inter-row .fig{ margin:0; height:240px; }
 .card .fig.map{ height:auto; max-height:720px; cursor:zoom-in; }
 .card .fig.map + .links, .card .fig.map ~ .links{ margin-top:auto; }
-.inter-row .fig.map{ height:340px; }
+.inter-row .fig.map{ height:auto; max-height:520px; }
 
 /* ---------- Experience + education ---------- */
 .e-grid{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:32px clamp(32px,5vw,56px); }
