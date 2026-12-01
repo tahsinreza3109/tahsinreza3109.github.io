@@ -14,8 +14,8 @@
   --spot:rgba(17,17,17,.05);
   --shadow:0 1px 2px rgba(17,17,17,.04), 0 6px 18px rgba(17,17,17,.06);
   --shadow-hi:0 2px 4px rgba(17,17,17,.05), 0 14px 32px rgba(17,17,17,.10);
-  --font-head:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
-  --font-body:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;
+  --font-head:Cambria,"Caladea",Georgia,serif;
+  --font-body:Cambria,"Caladea",Georgia,serif;
   --maxw:1120px;
   --head-h:56px;
   color-scheme:light;
@@ -63,7 +63,7 @@ em{ font-style:italic; }
 button{ font-family:inherit; }
 
 .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 clamp(16px,3.5vw,28px); }
-h1,h2,h3,h4,h5{ font-family:var(--font-head); font-weight:700; letter-spacing:-.02em; color:var(--ink); margin:0; }
+h1,h2,h3,h4,h5{ font-family:var(--font-head); font-weight:700; letter-spacing:-.005em; color:var(--ink); margin:0; }
 
 .skip{ position:absolute; left:12px; top:-60px; z-index:100; padding:8px 14px; border-radius:8px; background:var(--ink); color:var(--bg); font-weight:600; font-size:14px; }
 .skip:focus{ top:12px; }
