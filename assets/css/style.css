@@ -265,6 +265,8 @@ main, .site-footer{ position:relative; z-index:1; }
 .inter-row > div{ display:flex; flex-direction:column; gap:10px; min-width:0; }
 .inter-row h3{ font-size:clamp(17px,1.8vw,20px); line-height:1.28; }
 .inter-row .fig{ margin:0; height:240px; }
+.card .fig.map{ height:260px; cursor:zoom-in; }
+.inter-row .fig.map{ height:340px; }
 
 /* ---------- Experience + education ---------- */
 .e-grid{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:32px clamp(32px,5vw,56px); }

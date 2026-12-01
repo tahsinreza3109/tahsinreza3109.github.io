@@ -185,7 +185,10 @@
       imgEl.src = items[idx].src;
       imgEl.alt = items[idx].alt;
       capEl.textContent = items[idx].alt;
-      cntEl.textContent = (idx + 1) + ' / ' + items.length;
+      cntEl.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+      ['lb-prev', 'lb-next'].forEach(function (id) {
+        document.getElementById(id).style.display = items.length > 1 ? '' : 'none';
+      });
     }
     function open(btn) {
       var list = document.getElementById(btn.getAttribute('data-gallery'));
@@ -199,6 +202,21 @@
     }
     document.querySelectorAll('.pmedia').forEach(function (btn) {
       btn.addEventListener('click', function () { open(btn); });
+    });
+    // research figures (maps, flowcharts): open one image in the same lightbox
+    document.querySelectorAll('.fig.map').forEach(function (img) {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      function openOne() {
+        items = [{ src: img.currentSrc || img.src, alt: img.alt }];
+        opener = img;
+        show(0);
+        box.showModal();
+      }
+      img.addEventListener('click', openOne);
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOne(); }
+      });
     });
     document.getElementById('lb-close').addEventListener('click', function () { box.close(); });
     document.getElementById('lb-prev').addEventListener('click', function () { show(idx - 1); });
