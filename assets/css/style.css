@@ -201,7 +201,7 @@ main, .site-footer{ position:relative; z-index:1; }
 .about-main{ display:flex; flex-direction:column; gap:20px; min-width:0; }
 .about-text p{ margin:0 0 12px; font-size:15px; line-height:1.7; color:var(--muted); }
 .about-text .about-lead{ font-size:clamp(17px,1.6vw,19px); line-height:1.6; color:var(--ink); }
-.about-portrait{ width:100%; height:auto; background:radial-gradient(closest-side, color-mix(in srgb, var(--blue) 30%, transparent), transparent); border-bottom:3px solid var(--accent); }
+.about-portrait{ width:100%; height:auto; border-bottom:3px solid var(--accent); }
 
 .interest-block{ margin-top:clamp(36px,5vw,52px); }
 .int-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--line); }
@@ -555,9 +555,8 @@ h2 .w > span{ display:inline-block; }
   .nav{ flex-direction:column; align-items:stretch; justify-content:center; gap:18px; min-height:100%; padding:24px 18px; }
   .brand{ display:none; }
   .side-id{ display:flex; flex-direction:column; align-items:center; gap:12px; }
-  /* cut-out portrait standing on a level line; the soft light keeps dark hair and jacket visible */
-  .side-id img{ height:clamp(112px,22vh,196px); width:auto; box-sizing:content-box; padding:0 12px; border-bottom:3px solid var(--accent);
-    background:radial-gradient(ellipse 50% 47% at 50% 53%, rgba(140,166,214,.62), rgba(140,166,214,.28) 58%, transparent 100%); }
+  /* cut-out portrait standing on a level line, nothing behind it */
+  .side-id img{ height:clamp(112px,22vh,196px); width:auto; box-sizing:content-box; padding:0 12px; border-bottom:3px solid var(--accent); }
   .side-name{ font-family:var(--font-head); font-weight:700; font-size:21px; letter-spacing:-.02em; color:var(--ink); }
   .side-icons .icon-btn{ width:34px; height:34px; border-color:var(--line2); }
   .side-icons .icon-btn::after{ display:none; }
