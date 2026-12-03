@@ -567,7 +567,11 @@ h2 .w > span{ display:inline-block; }
   .nav-links a:hover{ background:rgba(255,255,255,.05); }
   .nav-links a:hover .ni, .nav-links a.active .ni{ color:var(--accent); }
   .nav-links a.active{ background:rgba(255,255,255,.08); }
-  .nav-right{ margin-top:4px; justify-content:center; }
+  /* day/night button floats at the top right of the page; dark like the sidebar so it reads on any backdrop */
+  .nav-right{ position:fixed; top:14px; right:28px; }
+  .nav-right .theme-toggle{ width:42px; height:42px; background:var(--side-bg); border-color:rgba(255,255,255,.2); box-shadow:var(--shadow-hi); }
+  .nav-right .theme-toggle:hover{ border-color:var(--accent); }
+  .nav-right .theme-toggle svg{ width:17px; height:17px; }
   .about-icons{ display:none; }
   .about-portrait{ display:none; }
   .about-block{ grid-template-columns:1fr; }
