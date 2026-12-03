@@ -192,22 +192,46 @@
       card.style.translate = '0 ' + (k * (DRIFT[cols][i] || 0)).toFixed(1) + 'px';
     });
   }
+  // choose a column for every card so the column bottoms end as level as possible
+  function balance(sizes, starts, gap) {
+    var n = starts.length, best = null, bestScore = Infinity;
+    var total = Math.pow(n, sizes.length);
+    for (var code = 0; code < total; code++) {
+      var ends = starts.slice(), picks = [], rest = code, order = 0;
+      for (var m = 0; m < sizes.length; m++) {
+        var col = rest % n;
+        rest = Math.floor(rest / n);
+        picks.push(col);
+        order += Math.abs(ends[col] - Math.min.apply(null, ends));   // keep roughly the page order
+        ends[col] += sizes[m] + gap;
+      }
+      var score = Math.max.apply(null, ends) - Math.min.apply(null, ends) + order * 0.02;
+      if (score < bestScore) { bestScore = score; best = picks; }
+    }
+    return best;
+  }
   function layout() {
     if (!grid || !grid.clientWidth) return;
     grid.classList.add('masonry');
     var gap = 18;
     var width = grid.clientWidth;
-    cols = width >= 840 ? 3 : width >= 560 ? 2 : 1;
     var shown = cards.filter(matches);
-    var heights = shown.length > cols ? STAGGER[cols].slice() : STAGGER[cols].map(function () { return 0; });
+    cols = width >= 840 ? 3 : width >= 560 ? 2 : 1;
+    // two or four cards sit better as two even columns than as three ragged ones
+    if (cols === 3 && (shown.length === 2 || shown.length === 4)) cols = 2;
+    grid.classList.toggle('two', cols === 2);
+    var starts = shown.length > cols ? STAGGER[cols].slice() : STAGGER[cols].map(function () { return 0; });
     var colW = (width - gap * (cols - 1)) / cols;
     shown.forEach(function (card) { card.style.width = colW + 'px'; });
-    shown.forEach(function (card) {
-      var i = heights.indexOf(Math.min.apply(null, heights));
+    var sizes = shown.map(function (card) { return card.offsetHeight; });
+    var picks = balance(sizes, starts, gap);
+    var heights = starts.slice();
+    shown.forEach(function (card, m) {
+      var i = picks[m];
       card.setAttribute('data-col', i);
       card.style.left = i * (colW + gap) + 'px';
       card.style.top = heights[i] + 'px';
-      heights[i] += card.offsetHeight + gap;
+      heights[i] += sizes[m] + gap;
     });
     grid.style.height = Math.max.apply(null, heights) - gap + 'px';
     drift();
