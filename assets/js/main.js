@@ -241,21 +241,6 @@
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }, { passive: true });
-
-    // the outline behind the portrait drifts a few pixels against the cursor
-    var heroSec = document.getElementById('about');
-    var photo = document.querySelector('.hero-photo');
-    if (heroSec && photo) {
-      heroSec.addEventListener('mousemove', function (e) {
-        var r = heroSec.getBoundingClientRect();
-        photo.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-        photo.style.setProperty('--py', ((e.clientY - r.top) / Math.max(r.height, 1) - 0.5).toFixed(3));
-      }, { passive: true });
-      heroSec.addEventListener('mouseleave', function () {
-        photo.style.setProperty('--px', 0);
-        photo.style.setProperty('--py', 0);
-      });
-    }
   }
 
   /* ---------- Footer year ---------- */
