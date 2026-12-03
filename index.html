@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261204a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261204c">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
 
@@ -80,13 +80,19 @@
       <img src="assets/img/hero-wide.webp" srcset="assets/img/hero-wide-1000.webp 1000w, assets/img/hero-wide.webp 1650w" sizes="100vw"
         alt="Tahsin Reza standing at a wooden railing above cloud-covered hills" width="1650" height="1350" fetchpriority="high">
     </picture>
+    <div class="floaters" aria-hidden="true">
+      <span class="f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 17v2.5M16 17v2.5"/><path d="M8 14h.01M16 14h.01"/></svg></span>
+      <span class="f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9 9h6l3.5 7M9 9l3.5 7L15 9M7.5 9h3M15 9l-.8-3H12"/></svg></span>
+      <span class="f3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+    </div>
     <div class="wrap hero-id">
       <p class="hero-label"><span class="dot" style="--d:var(--accent)"></span>Transportation Planning Research</p>
       <h1><span class="w"><span>Tahsin</span></span> <span class="w"><span>Reza</span></span></h1>
+      <p class="hero-typed">Interested in <span class="sr-only">travel behavior, traffic safety, public and active transportation, and transport modeling</span><span aria-hidden="true"><span id="typed" data-words="travel behavior|traffic safety|public transportation|active transportation|transport modeling|computer vision for traffic">travel behavior</span><span class="caret"></span></span></p>
       <p class="hero-role">Research Assistant (Transportation Modeler), Department of Civil Engineering, BUET</p>
       <div class="hero-actions">
-        <a class="btn btn-solid" href="#research">View research
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        <a class="btn btn-solid btn-resume" href="assets/pdf/Tahsin_Reza_Resume_Transportation_Planning.pdf" download="Tahsin_Reza_Resume.pdf">Download resume
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
         </a>
         <a class="btn btn-line" href="mailto:tahsinreza3109@gmail.com">tahsinreza3109@gmail.com</a>
       </div>
@@ -94,6 +100,7 @@
   </section>
 
   <div class="status-band">
+    <a class="scroll-cue" href="#about" aria-label="Scroll to About"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
     <ul class="wrap hero-status" aria-label="Current status">
         <li><span class="dot" style="--d:var(--amber)"></span>Paper accepted for presentation at TRBAM 2027</li>
         <li><span class="dot" style="--d:var(--green)"></span><span>Manuscripts submitted to <em>Travel Behaviour and Society</em> and <em>Journal of Transport Geography</em></span></li>
@@ -309,7 +316,7 @@
         <p>Professional roles, degrees and teaching.</p>
       </header>
 
-      <div class="e-grid">
+      <div class="e-stack">
         <div class="e-main" id="professional-experience">
           <h3 class="sub-label reveal">Professional experience</h3>
           <ol class="timeline">
@@ -339,13 +346,15 @@
 
             <li class="t-item reveal" id="x-dtca">
               <div class="t-meta"><b>Nov - Dec 2025</b>Dhaka, Bangladesh</div>
-              <div class="t-body">
+              <div class="t-body has-media">
+                <div class="t-text">
                 <h4>Student Intern</h4>
                 <p class="t-org">Dhaka Transport Coordination Authority (DTCA)</p>
                 <ul>
                   <li>Assessed the traffic impact of converting a road beside Basabo Balur Math, a field in a residential area with a busy bazaar at certain times of the day, into a pedestrian precinct.</li>
                   <li>Ran the traffic and pedestrian surveys, then built and compared before-and-after microsimulation scenarios in <strong>PTV Vissim</strong> to test the proposed layout.</li>
                 </ul>
+                </div>
                 <img class="t-media" src="assets/img/projects/dtca-1.jpg" alt="After-scenario link delay, volume and level of service for the proposed Basabo pedestrian precinct" loading="lazy">
               </div>
             </li>
@@ -353,7 +362,9 @@
         </div>
 
         <aside class="e-side" id="education">
+          <div class="e-group">
           <h3 class="sub-label reveal">Education</h3>
+          <div class="e-cards">
           <div class="edu reveal">
             <div class="yrs">2021-2026</div>
             <h4>Bachelor of Urban and Regional Planning (BURP)</h4>
@@ -366,16 +377,22 @@
             <p>Faujdarhat Cadet College</p>
             <p class="detail">GPA 5.00 / 5.00</p>
           </div>
+          </div>
+          </div>
 
+          <div class="e-group">
           <h3 class="sub-label reveal">Teaching experience</h3>
+          <div class="e-cards one">
           <div class="edu reveal">
             <div class="yrs">2021-Present</div>
             <h4>Tutor, Secondary and Higher Secondary Students</h4>
             <p>Physics, Math, ICT, Chemistry</p>
             <ul class="mini-list">
-              <li>Provided academic support to over 12 students across varying levels.</li>
+              <li>Provided academic support to over 15 students across varying levels.</li>
               <li>Served as Mathematics instructor at a local coaching center.</li>
             </ul>
+          </div>
+          </div>
           </div>
         </aside>
       </div>
@@ -402,7 +419,7 @@
 
         <article class="pcard reveal" id="p-rural" data-cat="Transport">
           <button class="pmedia" type="button" data-gallery="g1" aria-label="Browse 2 figures: Rural road networks project">
-            <img src="assets/img/projects/rural-2.jpg" alt="Service and serving-population coverage maps for Chhagalnaiya Upazila" loading="lazy">
+            <img src="assets/img/projects/rural-2.jpg" alt="Service and serving-population coverage maps for Chhagalnaiya Upazila" width="873" height="562" loading="lazy">
             <span class="pcount">2 figures</span>
           </button>
           <div class="pbody">
@@ -419,7 +436,7 @@
 
         <article class="pcard reveal" id="p-quake" data-cat="Planning &amp; Design">
           <button class="pmedia" type="button" data-gallery="g2" aria-label="Browse 3 figures: Ward 53 earthquake risk project">
-            <img src="assets/img/projects/quake-1.jpg" alt="Study area map of Ward 53, Dhaka South City Corporation" loading="lazy">
+            <img src="assets/img/projects/quake-1.jpg" alt="Study area map of Ward 53, Dhaka South City Corporation" width="1072" height="708" loading="lazy">
             <span class="pcount">3 figures</span>
           </button>
           <div class="pbody">
@@ -437,7 +454,7 @@
 
         <article class="pcard reveal" id="p-access" data-cat="Transport">
           <button class="pmedia" type="button" data-gallery="g3" aria-label="Browse 4 figures: Metro rail access mode choice project">
-            <img src="assets/img/projects/plan204-1.jpg" alt="Overall access mode choice of MRT passengers" loading="lazy">
+            <img src="assets/img/projects/plan204-1.jpg" alt="Overall access mode choice of MRT passengers" width="694" height="486" loading="lazy">
             <span class="pcount">4 figures</span>
           </button>
           <div class="pbody">
@@ -456,7 +473,7 @@
 
         <article class="pcard reveal" id="p-catchment" data-cat="Transport">
           <button class="pmedia" type="button" data-gallery="g4" aria-label="Browse 2 figures: Pedestrian catchment project">
-            <img src="assets/img/projects/pedestrian-2.jpg" alt="Walking catchment rings around an MRT station in Dhaka" loading="lazy">
+            <img src="assets/img/projects/pedestrian-2.jpg" alt="Walking catchment rings around an MRT station in Dhaka" width="1007" height="1250" loading="lazy">
             <span class="pcount">2 figures</span>
           </button>
           <div class="pbody">
@@ -473,7 +490,7 @@
 
         <article class="pcard reveal" id="p-regional" data-cat="Planning &amp; Design">
           <button class="pmedia" type="button" data-gallery="g8" aria-label="Browse 3 figures: Brahmaputra-Jamuna regional flood plan">
-            <img src="assets/img/projects/regional-1.jpg" alt="Study area: Kurigram, Gaibandha, Jamalpur, Bogura and Sirajganj in the Brahmaputra-Jamuna floodplain" loading="lazy">
+            <img src="assets/img/projects/regional-1.jpg" alt="Study area: Kurigram, Gaibandha, Jamalpur, Bogura and Sirajganj in the Brahmaputra-Jamuna floodplain" width="729" height="860" loading="lazy">
             <span class="pcount">3 figures</span>
           </button>
           <div class="pbody">
@@ -490,7 +507,7 @@
 
         <article class="pcard reveal" id="p-hydro" data-cat="Planning &amp; Design">
           <button class="pmedia" type="button" data-gallery="g5" aria-label="Browse 3 figures: HydroSculpt landscape project">
-            <img src="assets/img/projects/hydro-2.jpg" alt="Land use scenarios for the study area in 2030, 2045 and 2100" loading="lazy">
+            <img src="assets/img/projects/hydro-2.jpg" alt="Land use scenarios for the study area in 2030, 2045 and 2100" width="865" height="1072" loading="lazy">
             <span class="pcount">3 figures</span>
           </button>
           <div class="pbody">
@@ -508,7 +525,7 @@
 
         <article class="pcard reveal" id="p-heritage" data-cat="Planning &amp; Design">
           <button class="pmedia" type="button" data-gallery="g6" aria-label="Browse 3 figures: Old Dhaka heritage project">
-            <img src="assets/img/projects/heritage-1.jpg" alt="Design proposal for Choto Katara, Old Dhaka" loading="lazy">
+            <img src="assets/img/projects/heritage-1.jpg" alt="Design proposal for Choto Katara, Old Dhaka" width="1250" height="708" loading="lazy">
             <span class="pcount">3 figures</span>
           </button>
           <div class="pbody">
@@ -526,7 +543,7 @@
 
         <article class="pcard reveal" id="p-python" data-cat="Methods">
           <button class="pmedia" type="button" data-gallery="g7" aria-label="Browse 4 figures: Resource allocation Python project">
-            <img src="assets/img/projects/python-1.jpg" alt="Allocation matrix produced by the North-West Corner method" loading="lazy">
+            <img src="assets/img/projects/python-1.jpg" alt="Allocation matrix produced by the North-West Corner method" width="800" height="600" loading="lazy">
             <span class="pcount">4 figures</span>
           </button>
           <div class="pbody">
@@ -556,9 +573,10 @@
         <p>Technical and research toolkit, recognition and service.</p>
       </header>
 
-      <div class="s-grid">
+      <div class="s-stack">
         <div class="s-main">
           <h3 class="sub-label reveal">Technical &amp; research skills</h3>
+          <div class="skill-grid">
           <div class="skill-row reveal"><div class="skill-k">Programming Languages</div><div class="skill-v"><span class="tag">Python</span><span class="tag">R</span><span class="tag">C</span></div></div>
           <div class="skill-row reveal"><div class="skill-k">GIS Tools</div><div class="skill-v"><span class="tag">ArcGIS</span><span class="tag">ArcGIS Pro</span><span class="tag">QGIS</span><span class="tag">GeoPandas</span><span class="tag">Google Earth Engine</span></div></div>
           <div class="skill-row reveal"><div class="skill-k">Transportation Modeling</div><div class="skill-v"><span class="tag">PTV Vissim</span><span class="tag">TransCAD</span></div></div>
@@ -567,22 +585,27 @@
           <div class="skill-row reveal"><div class="skill-k">Survey Methods</div><div class="skill-v"><span class="tag">Questionnaire Design &amp; Sampling</span><span class="tag">Intercept Surveys</span><span class="tag">Stated Preference (SP) Surveys</span><span class="tag">Videographic Traffic Surveys</span><span class="tag">Key-Informant Interviews</span><span class="tag">Participatory Workshops (PCVA)</span></div></div>
           <div class="skill-row reveal"><div class="skill-k">Design &amp; Drafting</div><div class="skill-v"><span class="tag">AutoCAD</span><span class="tag">Adobe Illustrator</span><span class="tag">Adobe Photoshop</span></div></div>
           <div class="skill-row reveal"><div class="skill-k">Productivity</div><div class="skill-v"><span class="tag">MS Word</span><span class="tag">MS Excel</span><span class="tag">MS PowerPoint</span><span class="tag">MS Project</span><span class="tag">CapCut</span></div></div>
+          </div>
         </div>
 
         <aside class="s-side" id="awards">
+          <div class="s-col">
           <h3 class="sub-label reveal">English proficiency</h3>
           <div class="aw score reveal"><span class="aw-y">Nov 2026</span><span class="aw-t"><strong>IELTS Academic <span class="score-n">8.0</span></strong>Overall band, CEFR C1</span></div>
-
+          </div>
+          <div class="s-col">
           <h3 class="sub-label reveal">Academic awards &amp; certifications</h3>
           <div class="aw reveal"><span class="aw-y">2023</span><span class="aw-t"><strong>University Merit Scholarship</strong>BUET, for academic performance at the undergraduate level.</span></div>
           <div class="aw reveal"><span class="aw-y">2023</span><span class="aw-t"><strong>Excel Skills for Business Specialization</strong>Coursera certification in Excel-based data analysis, forecasting and dashboarding.</span></div>
           <div class="aw reveal"><span class="aw-y">2022</span><span class="aw-t"><strong>University Stipend</strong>BUET, for academic performance at the undergraduate level.</span></div>
-
+          </div>
+          <div class="s-col">
           <h3 class="sub-label reveal">Leadership &amp; service</h3>
           <div class="aw reveal"><span class="aw-y">2025-2026</span><span class="aw-t"><strong>Secretary, Student Chapter</strong>Bangladesh Institute of Planners (BIP)</span></div>
           <div class="aw reveal"><span class="aw-y">2025-2026</span><span class="aw-t"><strong>Vice President</strong>URP Students Association of BUET (USAB)</span></div>
           <div class="aw reveal"><span class="aw-y">2025-2026</span><span class="aw-t"><strong>Joint General Secretary</strong>Help_BUETian: volunteering, social service and student support.</span></div>
           <div class="aw reveal"><span class="aw-y">2024-2025</span><span class="aw-t"><strong>Deputy General Secretary</strong>Help_BUETian: volunteering, social service and student support.</span></div>
+          </div>
         </aside>
       </div>
     </div>
@@ -627,6 +650,6 @@
 </dialog>
 
 <script src="assets/js/bg.js" defer></script>
-<script src="assets/js/main.js?v=20261204a"></script>
+<script src="assets/js/main.js?v=20261204c"></script>
 </body>
 </html>

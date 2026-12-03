@@ -54,6 +54,7 @@
     root.classList.toggle('is-scrolled', y > 8);
     if (toTop) toTop.classList.toggle('show', y > window.innerHeight * 0.9);
     if (typeof spy === 'function') spy();
+    if (typeof drift === 'function') drift();
   }
   function onScroll() {
     if (ticking) return;
@@ -105,6 +106,39 @@
     window.requestAnimationFrame(step);
   }
 
+  /* ---------- Words that rise in, tag stagger, typed line ---------- */
+  document.querySelectorAll('.sec-head h2, .contact-card h2').forEach(function (h2) {
+    var words = h2.textContent.trim().split(/\s+/);
+    h2.textContent = '';
+    words.forEach(function (word, i) {
+      var outer = document.createElement('span');
+      var inner = document.createElement('span');
+      outer.className = 'w';
+      outer.style.setProperty('--i', i);
+      inner.textContent = word;
+      outer.appendChild(inner);
+      if (i) h2.appendChild(document.createTextNode(' '));
+      h2.appendChild(outer);
+    });
+  });
+  document.querySelectorAll('.skill-v').forEach(function (row) {
+    Array.prototype.forEach.call(row.children, function (tag, i) { tag.style.setProperty('--i', i); });
+  });
+  var typed = document.getElementById('typed');
+  if (typed && !reduceMotion) {
+    var phrases = typed.getAttribute('data-words').split('|');
+    var p = 0, n = phrases[0].length, deleting = true;
+    var typeStep = function () {
+      n += deleting ? -1 : 1;
+      typed.textContent = phrases[p].slice(0, n);
+      var wait = deleting ? 35 : 75;
+      if (!deleting && n === phrases[p].length) { deleting = true; wait = 1800; }
+      else if (deleting && n === 0) { deleting = false; p = (p + 1) % phrases.length; wait = 350; }
+      window.setTimeout(typeStep, wait);
+    };
+    window.setTimeout(typeStep, 2200);
+  }
+
   /* ---------- Reveal on scroll ----------
      Content is hidden only while html.js-anim is set (added in <head> when IntersectionObserver
      exists and motion is allowed). If the observer never reports, everything is shown anyway. */
@@ -125,6 +159,7 @@
         var i = Math.max(0, sibs.indexOf(el));
         el.style.transitionDelay = Math.min(i, 6) * 60 + 'ms';
         el.classList.add('in');
+        window.setTimeout(function () { el.style.transitionDelay = ''; }, 1200);
         el.querySelectorAll('.count').forEach(function (c) { window.setTimeout(function () { runCount(c); }, 200); });
         io.unobserve(el);
       });
@@ -136,28 +171,86 @@
     root.classList.remove('js-anim');
   }
 
-  /* ---------- Project filters ---------- */
+  /* ---------- Projects: staggered mosaic and filters ----------
+     Each card goes into the shortest column; the columns start at different heights and drift a
+     little at different speeds while scrolling. Without JavaScript the CSS column layout remains. */
   var chips = document.querySelectorAll('.fchip');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.pcard'));
+  var grid = document.getElementById('pgrid');
+  var filter = 'All';
+  var STAGGER = { 3: [44, 0, 84], 2: [0, 52], 1: [0] };   // where each column starts
+  var DRIFT = { 3: [26, -8, 42], 2: [-8, 28], 1: [0] };   // how far each column travels while scrolling
+  var cols = 1;
+  function matches(card) { return filter === 'All' || card.getAttribute('data-cat') === filter; }
+  function drift() {
+    if (!grid || reduceMotion || !grid.classList.contains('masonry')) return;
+    var r = grid.getBoundingClientRect();
+    var k = (r.top + r.height / 2 - window.innerHeight / 2) / ((r.height + window.innerHeight) / 2);
+    k = Math.max(-1, Math.min(1, k));
+    cards.forEach(function (card) {
+      var i = Number(card.getAttribute('data-col')) || 0;
+      card.style.translate = '0 ' + (k * (DRIFT[cols][i] || 0)).toFixed(1) + 'px';
+    });
+  }
+  function layout() {
+    if (!grid || !grid.clientWidth) return;
+    grid.classList.add('masonry');
+    var gap = 18;
+    var width = grid.clientWidth;
+    cols = width >= 840 ? 3 : width >= 560 ? 2 : 1;
+    var shown = cards.filter(matches);
+    var heights = shown.length > cols ? STAGGER[cols].slice() : STAGGER[cols].map(function () { return 0; });
+    var colW = (width - gap * (cols - 1)) / cols;
+    shown.forEach(function (card) { card.style.width = colW + 'px'; });
+    shown.forEach(function (card) {
+      var i = heights.indexOf(Math.min.apply(null, heights));
+      card.setAttribute('data-col', i);
+      card.style.left = i * (colW + gap) + 'px';
+      card.style.top = heights[i] + 'px';
+      heights[i] += card.offsetHeight + gap;
+    });
+    grid.style.height = Math.max.apply(null, heights) - gap + 'px';
+    drift();
+  }
+  if (grid && 'ResizeObserver' in window) {
+    var queued = false;
+    var relayout = new ResizeObserver(function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () { queued = false; layout(); });
+    });
+    layout();
+    relayout.observe(grid);
+    cards.forEach(function (card) { relayout.observe(card); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    if (!reduceMotion) window.setTimeout(function () { grid.classList.add('ready'); }, 400);
+  }
+
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      var f = chip.getAttribute('data-filter');
+      filter = chip.getAttribute('data-filter');
       chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
       cards.forEach(function (card) {
-        var show = f === 'All' || card.getAttribute('data-cat') === f;
+        var show = matches(card);
         card.classList.add('in');
+        card.style.transitionDelay = '';
         if (reduceMotion) { card.hidden = !show; return; }
         if (show) {
-          card.hidden = false;
-          card.classList.add('is-out');
-          window.requestAnimationFrame(function () {
-            window.requestAnimationFrame(function () { card.classList.remove('is-out'); });
-          });
+          if (card.hidden) {
+            card.hidden = false;
+            card.classList.add('is-out');
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () { card.classList.remove('is-out'); });
+            });
+          } else {
+            card.classList.remove('is-out');
+          }
         } else {
           card.classList.add('is-out');
           setTimeout(function () { if (card.classList.contains('is-out')) card.hidden = true; }, 260);
         }
       });
+      if (grid && grid.classList.contains('masonry')) layout();
     });
   });
 
